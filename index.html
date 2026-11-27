@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZomKug Publicaciones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="Logo Generación 3.png">
+</head>
+<body>
+
+    <!-- =========================================================================
+         1. SECCIÓN DE PORTADA (FONDO PRINCIPAL, MENÚ Y TÍTULO)
+         ========================================================================= -->
+    <header class="hero" id="inicio">
+        <div class="overlay"></div>
+
+        <!-- 1.1 BARRA DE NAVEGACIÓN SUPERIOR -->
+        <nav class="navbar">
+            <a href="#inicio" class="logo">
+                <span class="logo-circle"></span>
+                <span>Comunidad</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#galeria">Publicaciones</a></li>
+                <li><a href="https://discord.gg/AdCRsTbH" target="_blank" rel="noopener noreferrer">Services</a></li>
+            </ul>
+        </nav>
+
+        <!-- 1.2 TEXTO CENTRAL DE LA PORTADA -->
+        <div class="hero-content">
+            <h1 id="hero-title">ZomKug GEN 3</h1>
+            <p id="hero-desc">
+                Explora nuestras actividades recreativas entre comunidad.
+            </p>
+            <a href="https://www.youtube.com/@ZomKug_Oficial" target="_blank" rel="noopener noreferrer" class="btn-outline">Red social</a>
+        </div>
+
+        <!-- Espaciador inferior para mantener el contenido centrado -->
+        <div></div>
+    </header>
+
+
+    <!-- =========================================================================
+         2. CARRUSEL DESLIZABLE DE TARJETAS
+         ========================================================================= -->
+    <section class="info-section" id="galeria">
+        <div class="container">
+            <h2 class="section-title">Publicaciones</h2>
+            <p class="section-subtitle">Desliza hacia los lados y haz clic en una tarjeta para entrar a su contenido.</p>
+
+            <div class="carousel-wrapper">
+                <!-- Botón Flecha Izquierda -->
+                <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Anterior">&#10094;</button>
+                
+                <!-- PISTA DE TARJETAS -->
+                <div class="cards-track" id="cardsTrack">
+
+                    <!-- [TARJETA 1] -> Lleva a Tarjeta1.html -->
+                    <article class="card">
+                        <div class="card-img">
+                            <img src="Logo Generación 3.png" alt="ZomKug Gen3">
+                        </div>
+                        <div class="card-body">
+                            <h3>ZomKug Gen3</h3>
+                            <p>ZomKug vuelve con una idea menos ambiciosa pero más agradable y cómoda.</p>
+                            <a href="Tarjeta1.html" class="read-more">Ver &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- [TARJETA 2] -> Lleva a Tarjeta2.html -->
+                    <article class="card">
+                        <div class="card-img">
+                            <img src="Stiker 2.png" alt="Publicación 2">
+                        </div>
+                        <div class="card-body">
+                            <h3>ZomKug Gen3</h3>
+                            <p>ZomKug vuelve con una idea menos ambiciosa pero más agradable y cómoda.</p>
+                            <a href="Tarjeta2.html" class="read-more">Ver &rarr;</a>
+                        </div>
+                    </article>
+
+                </div>
+                <!-- FIN PISTA DE TARJETAS -->
+
+                <!-- Botón Flecha Derecha -->
+                <button class="carousel-btn next-btn" id="nextBtn" aria-label="Siguiente">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================================
+         3. PIE DE PÁGINA (FOOTER)
+         ========================================================================= -->
+    <footer id="contacto">
+        <p>© 2026 Comunidad ZomKug. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

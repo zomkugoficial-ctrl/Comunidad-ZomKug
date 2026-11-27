@@ -1,0 +1,302 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #ffffff;
+}
+
+/* --- SECCIÓN PRINCIPAL (HERO) --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-image: url('Logo Generación 3.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 8%;
+    transition: background-image 0.5s ease-in-out;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+.navbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.2rem;
+}
+
+.logo-circle {
+    width: 28px;
+    height: 28px;
+    border: 5px solid #ffffff;
+    border-radius: 50%;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    font-size: 1rem;
+    color: #cccccc;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 14px 48px;
+    border: 1.5px solid #ffffff;
+    border-radius: 50px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background-color: #ffffff;
+    color: #0d0d0d;
+}
+
+/* --- CARRUSEL DESLIZABLE DE TARJETAS --- */
+.info-section {
+    padding: 80px 6% 60px;
+    background-color: #111111;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #999999;
+    margin-bottom: 45px;
+    font-weight: 300;
+}
+
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Pista horizontal deslizable */
+.cards-track {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 15px 5px 25px;
+    scrollbar-width: thin;
+    scrollbar-color: #444 #111;
+}
+
+/* Barra de desplazamiento estilizada */
+.cards-track::-webkit-scrollbar {
+    height: 8px;
+}
+.cards-track::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 10px;
+}
+.cards-track::-webkit-scrollbar-thumb {
+    background: #444444;
+    border-radius: 10px;
+}
+.cards-track::-webkit-scrollbar-thumb:hover {
+    background: #ffffff;
+}
+
+/* Tarjetas */
+.card {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+    background-color: #1a1a1a;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #262626;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #666666;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-img img {
+    transform: scale(1.06);
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card-body h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    color: #b3b3b3;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+.read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.read-more:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #0d0d0d;
+    transform: translateX(3px);
+}
+
+.read-more:active {
+    transform: scale(0.96);
+}
+/* Botones de flecha izquierda / derecha */
+.carousel-btn {
+    position: absolute;
+    z-index: 10;
+    background-color: rgba(20, 20, 20, 0.85);
+    color: #ffffff;
+    border: 1px solid #444;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.prev-btn {
+    left: -20px;
+}
+
+.next-btn {
+    right: -20px;
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: #0a0a0a;
+    color: #666666;
+    font-size: 0.85rem;
+    border-top: 1px solid #1f1f1f;
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content h1 { font-size: 2.3rem; }
+    .prev-btn { left: 5px; }
+    .next-btn { right: 5px; }
+}
