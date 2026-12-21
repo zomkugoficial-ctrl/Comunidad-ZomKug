@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servidor · Cartera ZomKug</title>
+  <link rel="stylesheet" href="Extra/Style.css" />
+</head>
+<body>
+  <!-- Bloqueo inicial de escritorio -->
+  <section id="vista-bloqueo" class="bloqueo" aria-label="Acceso a Servidor">
+    <div class="caja-clave">
+      <span class="badge">PANEL DE CONTROL</span>
+      <h1>Servidor</h1>
+      <p>Ingrese la clave de acceso para administrar el sistema.</p>
+      <form id="form-clave">
+        <input id="input-clave" type="password" placeholder="Escriba la clave" autocomplete="off" required />
+        <button type="submit" class="btn-rojo">Entrar</button>
+      </form>
+      <p id="error-clave" class="error"></p>
+    </div>
+  </section>
+
+  <!-- Panel principal de escritorio con menú lateral -->
+  <div id="vista-panel" class="panel oculto">
+    <aside class="sidebar" aria-label="Secciones del servidor">
+      <div class="sidebar-marca">
+        <span class="badge">ZOMKUG</span>
+        <h2>Servidor</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-btn activa" data-seccion="cuentas">Cuentas</button>
+        <button type="button" class="nav-btn" data-seccion="eventos">Eventos</button>
+      </nav>
+      <div class="sidebar-pie">
+        <span class="estado-local">Modo local</span>
+        <button id="btn-cerrar" type="button" class="btn-salir">Cerrar</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <!-- SECCIÓN: CUENTAS -->
+      <section id="seccion-cuentas" class="seccion">
+        <header class="topbar">
+          <h1>Cuentas</h1>
+          <div class="controles">
+            <input id="buscar-cuenta" type="search" placeholder="Buscar usuario o código" />
+            <input id="monto" type="number" min="1" value="10" aria-label="Monto" />
+            <button id="btn-enviar" type="button" class="btn-rojo">Enviar dinero</button>
+            <button id="btn-restar" type="button" class="btn-oscuro">Restar dinero</button>
+            <button id="btn-abrir-crear" type="button" class="btn-oscuro">Crear cuenta</button>
+            <button id="btn-editar-cuenta" type="button" class="btn-oscuro">Editar foto/datos</button>
+            <button id="btn-suspender" type="button" class="btn-oscuro">Suspender</button>
+            <button id="btn-eliminar" type="button" class="btn-peligro">Eliminar</button>
+          </div>
+        </header>
+
+        <main class="contenido">
+          <p id="info-seleccion" class="info-seleccion">
+            Seleccione una tarjeta de jugador para operar.
+          </p>
+          <section id="grid-cuentas" class="grid-eventos" aria-live="polite"></section>
+        </main>
+      </section>
+
+      <!-- SECCIÓN: EVENTOS -->
+      <section id="seccion-eventos" class="seccion oculto">
+        <header class="topbar">
+          <h1>Eventos</h1>
+          <div class="controles">
+            <input id="buscar-evento" type="search" placeholder="Buscar evento o recompensa" />
+            <button id="btn-abrir-evento" type="button" class="btn-rojo">Crear evento</button>
+          </div>
+        </header>
+
+        <main class="contenido">
+          <p id="info-eventos" class="info-seleccion">
+            Administre eventos con portada, fecha y opciones de recompensa.
+          </p>
+          <section id="grid-eventos" class="grid-eventos" aria-live="polite"></section>
+        </main>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal: Crear / Editar cuenta -->
+  <div id="modal-crear" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-crear">
+    <div class="modal-caja">
+      <h2 id="titulo-crear">Crear cuenta</h2>
+      <form id="form-crear-cuenta" class="modal-form">
+        <label>
+          Usuario
+          <input id="crear-usuario" type="text" required placeholder="Escriba usuario" />
+        </label>
+        <label id="label-password">
+          Contraseña
+          <input id="crear-password" type="password" required minlength="4" placeholder="Escriba contraseña" />
+        </label>
+        <label>
+          Código asignado
+          <input id="crear-codigo" type="text" required placeholder="Escriba el código" />
+        </label>
+        <label>
+          Gmail
+          <input id="crear-gmail" type="email" placeholder="Escriba el Gmail" />
+        </label>
+        <label>
+          Foto de perfil (archivo · será la portada)
+          <input id="crear-avatar-archivo" type="file" accept="image/*" />
+        </label>
+        <label>
+          URL de foto de perfil
+          <input id="crear-avatar-url" type="url" placeholder="Escriba la URL de la imagen" />
+        </label>
+        <div class="modal-acciones">
+          <button type="submit" class="btn-rojo">Guardar cuenta</button>
+          <button type="button" id="cancelar-crear" class="btn-salir">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Suspender o Eliminar cuenta -->
+  <div id="modal-sancion" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-sancion">
+    <div class="modal-caja">
+      <h2 id="titulo-sancion">Acción sobre cuenta</h2>
+      <form id="form-sancion" class="modal-form">
+        <label>
+          Gmail del jugador
+          <input id="sancion-gmail" type="email" required placeholder="Escriba el Gmail" />
+        </label>
+        <label>
+          Motivo
+          <textarea id="sancion-motivo" rows="3" required placeholder="Escriba el motivo"></textarea>
+        </label>
+        <div class="modal-acciones">
+          <button type="submit" id="confirmar-sancion" class="btn-peligro">Confirmar</button>
+          <button type="button" id="cancelar-sancion" class="btn-salir">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Crear / Editar evento -->
+  <div id="modal-evento" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-evento">
+    <div class="modal-caja">
+      <h2 id="titulo-evento">Crear evento</h2>
+      <form id="form-evento" class="modal-form">
+        <label>
+          Nombre del evento
+          <input id="evento-nombre" type="text" required placeholder="Escriba el nombre del evento" />
+        </label>
+        <label>
+          Fecha del evento
+          <input id="evento-fecha" type="date" required />
+        </label>
+        <label>
+          Imagen de portada (archivo)
+          <input id="evento-portada-archivo" type="file" accept="image/*" />
+        </label>
+        <label>
+          URL de imagen de portada
+          <input id="evento-portada-url" type="url" placeholder="Escriba la URL de la portada" />
+        </label>
+        <label>
+          Recompensas
+          <textarea id="evento-recompensas" rows="4" required placeholder="Escriba las recompensas (una por línea o separadas por coma)"></textarea>
+        </label>
+        <div class="modal-acciones">
+          <button type="submit" class="btn-rojo">Guardar evento</button>
+          <button type="button" id="cancelar-evento" class="btn-salir">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="Extra/codigo.js" defer></script>
+</body>
+</html>
